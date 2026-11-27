@@ -1,5 +1,7 @@
 # Rolo Certo
 
+**Live:** https://matheus-ferreira1.github.io/rolo-certo/
+
 Single-screen, pt-BR site that rates a toilet-paper pack's price per 100 m of layer. Vite + TypeScript, no UI framework.
 
 - `npm install`: install dependencies
