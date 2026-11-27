@@ -11,6 +11,7 @@ import type { Ply } from './calc';
 import { queryDom, render } from './render';
 import {
   initialState,
+  invalidFields,
   resetRange,
   setField,
   setPly,
@@ -89,7 +90,13 @@ dom.form.addEventListener('submit', (e) => {
   e.preventDefault();
   const next = submit(state);
   update(next);
-  if (next.showErrors || !next.calculated) return;
+  if (next.showErrors) {
+    const first = invalidFields(next)[0];
+    const target = { price: dom.price, rolls: dom.rollsCustom, width: dom.width, length: dom.length }[first as string];
+    target?.focus();
+    return;
+  }
+  if (!next.calculated) return;
   revealResult();
 });
 

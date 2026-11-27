@@ -49,6 +49,7 @@ describe('app smoke test', () => {
     expect(text('#form-error')).toBe('Confira: preço.');
     expect($('#price-box').classList.contains('is-error')).toBe(true);
     expect($('#result').hidden).toBe(true);
+    expect(document.activeElement).toBe($('#price'));
   });
 
   it('calculates the reference case', () => {
@@ -119,6 +120,7 @@ describe('app smoke test', () => {
     $<HTMLFormElement>('#pack-form').requestSubmit();
     expect(text('#form-error')).toBe('Confira: rolos.');
     expect($('#rolls-custom-wrap').classList.contains('is-error')).toBe(true);
+    expect(document.activeElement).toBe($('#rolls-custom'));
     $('.roll-btn[data-rolls="8"]').click();
     expect($('#rolls-custom-wrap').hidden).toBe(true);
   });
