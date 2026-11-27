@@ -76,7 +76,7 @@ The submit button "Calcular" (teal `#0E5E57`, height 56, calculator icon) submit
   - The hint sentence (§5.5)
   - A 2-column grid of six metrics (§5.3)
   - Footnote: "Metro de camada = metros × nº de folhas. Assim uma tripla de 20 m (60 m de camada) compara de forma justa com uma dupla de 30 m (60 m)."
-  - `aria-live="polite"`, `tabindex="-1"`
+  - The result head (product line, price, verdict) is the `aria-live="polite"` + `aria-atomic="true"` region; `#result` itself keeps `tabindex="-1"` and receives focus after Calcular
 - **Range panel "Ajustar faixa de referência":** a disclosure button (`aria-expanded`, "+"/"−"), collapsed by default. When open it shows:
   - The explanatory paragraph from the design
   - Two inputs: "Barato até" (green label) and "Caro acima de" (red label)
@@ -95,7 +95,7 @@ If anything is invalid:
 - Do not calculate.
 - Give each invalid field's box a `#B3261E` border.
 - Show `role="alert"` with the text "Confira: {list}." Labels, in this order: preço, rolos, largura, comprimento.
-- While errors are showing, borders and the message update live as the user fixes fields. Both disappear once everything is valid.
+- While errors are showing, borders and the message update live as the user fixes fields. Both disappear once everything is valid; after errors clear, they reappear only on the next Calcular.
 
 If everything is valid: store a snapshot of the parsed input as `calculated`, clear the errors, and then reveal the result. If the result card isn't fully in the viewport, smooth-scroll it to the top (`scroll-margin-top: 16px`). Then focus it with `preventScroll`.
 
@@ -178,7 +178,7 @@ When stale: the result section gets opacity 0.6 and shows "Você alterou os dado
 - Real `<form>`, `<label for>`, `<button>`.
 - Segmented and roll groups: `role="group"` + `aria-labelledby`; buttons carry `aria-pressed`.
 - Decorative SVGs are `aria-hidden`.
-- The error is `role="alert"`; the result is `aria-live="polite"` and gets focus after calculating.
+- The error is `role="alert"`; the result head (product line, price, verdict) is the `aria-live="polite"` + `aria-atomic="true"` region, and `#result` (`tabindex="-1"`) gets focus after calculating.
 - Visible focus rings (`:focus-visible`), which the prototype lacks.
 - Text contrast ≥ 4.5:1.
 
