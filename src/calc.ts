@@ -40,12 +40,16 @@ export const FIELD_LABELS: Record<FieldKey, string> = {
   length: 'comprimento',
 };
 
+// Plain decimal only: optional sign, digits, at most one decimal point (no exponent/hex/Infinity).
+const NUMERIC_RE = /^[+-]?(\d+(\.\d*)?|\.\d+)$/;
+
 export function parseNum(raw: unknown): number {
   if (typeof raw === 'number') return Number.isFinite(raw) ? raw : NaN;
   if (typeof raw !== 'string') return NaN;
   let s = raw.replace(/\s+/g, '');
   if (s === '') return NaN;
   if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  if (!NUMERIC_RE.test(s)) return NaN;
   const n = Number(s);
   return Number.isFinite(n) ? n : NaN;
 }
