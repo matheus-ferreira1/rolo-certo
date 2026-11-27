@@ -133,6 +133,11 @@ describe('buildHint', () => {
       'Bom negócio: R$ 4,02 abaixo do limite de barato para este pacote. Pode estocar.',
     );
   });
+  it('cheap at the exact limit', () => {
+    const msg = 'No limite de barato para este pacote. Pode estocar.';
+    expect(buildHint('cheap', 49.92, 1920, r)).toBe(msg);
+    expect(buildHint('cheap', 49.918, 1920, r)).toBe(msg);
+  });
   it('fair', () => {
     expect(n(buildHint('fair', 60, 1920, r))).toBe(
       'Preço dentro do normal. Para ser barato, este pacote deveria custar até R$ 49,92.',

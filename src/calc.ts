@@ -126,6 +126,7 @@ export function buildHint(key: VerdictKey, price: number, layer: number, r: Rang
   const priceyPack = (r.pricey / 100) * layer;
   switch (key) {
     case 'cheap':
+      if (cheapPack - price < 0.005) return 'No limite de barato para este pacote. Pode estocar.';
       return `Bom negócio: ${brl.format(cheapPack - price)} abaixo do limite de barato para este pacote. Pode estocar.`;
     case 'fair':
       return `Preço dentro do normal. Para ser barato, este pacote deveria custar até ${brl.format(cheapPack)}.`;

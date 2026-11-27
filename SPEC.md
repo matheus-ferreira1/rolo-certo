@@ -129,7 +129,7 @@ Bar scale: `scaleMax = pricey × 1.5`. Zone widths are `cheap/scaleMax` and `(pr
 
 ### 5.5 Hint text
 With `cheapPack = cheap/100 × layer` and `priceyPack = pricey/100 × layer`:
-- Barato: "Bom negócio: {brl(cheapPack − price)} abaixo do limite de barato para este pacote. Pode estocar."
+- Barato: "Bom negócio: {brl(cheapPack − price)} abaixo do limite de barato para este pacote. Pode estocar." If `cheapPack − price < 0.005` (it would print R$ 0,00), use "No limite de barato para este pacote. Pode estocar." instead.
 - Justo: "Preço dentro do normal. Para ser barato, este pacote deveria custar até {brl(cheapPack)}."
 - Caro: "Acima do normal. Um preço justo para este pacote seria até {brl(priceyPack)}; barato, até {brl(cheapPack)}."
 
