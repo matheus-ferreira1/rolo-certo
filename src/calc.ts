@@ -67,7 +67,7 @@ export function readInput(f: FormFields): { input: ParsedInput; invalid: FieldKe
   };
   const invalid: FieldKey[] = [];
   if (!isPositive(input.price)) invalid.push('price');
-  if (!isPositive(input.rolls)) invalid.push('rolls');
+  if (!isPositive(input.rolls) || !Number.isInteger(input.rolls)) invalid.push('rolls');
   if (!isPositive(input.width)) invalid.push('width');
   if (!isPositive(input.length)) invalid.push('length');
   return { input, invalid };

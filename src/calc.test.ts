@@ -73,6 +73,10 @@ describe('readInput', () => {
     expect(r.invalid).toEqual([]);
     expect(readInput({ ...fields, rollsChoice: 'custom', rollsCustom: '' }).invalid).toEqual(['rolls']);
   });
+  it('requires a whole number of rolls', () => {
+    expect(readInput({ ...fields, rollsChoice: 'custom', rollsCustom: '2,5' }).invalid).toEqual(['rolls']);
+    expect(readInput({ ...fields, rollsChoice: 'custom', rollsCustom: '12' }).invalid).toEqual([]);
+  });
   it('ignores stale custom value when a preset is chosen', () => {
     expect(readInput({ ...fields, rollsChoice: 8, rollsCustom: '99' }).input.rolls).toBe(8);
   });

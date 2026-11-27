@@ -89,7 +89,7 @@ The submit button "Calcular" (teal `#0E5E57`, height 56, calculator icon) submit
 Trim the input and remove all whitespace. If it contains a comma, strip every dot (thousands separator) and turn the comma into the decimal point. Otherwise read it as-is (`"10.5"` → 10.5). Blank or non-finite input gives `NaN`.
 
 ### 5.2 Validation (on Calcular)
-Required and must be `> 0`: price, rolls (the preset, or the parsed custom value when "Outro" is selected), width, length. Brand is optional and trimmed.
+Required and must be `> 0`: price, rolls (the preset, or the parsed custom value when "Outro" is selected; must be a positive integer), width, length. Brand is optional and trimmed.
 
 If anything is invalid:
 - Do not calculate.
