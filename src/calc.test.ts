@@ -43,6 +43,17 @@ describe('parseNum', () => {
     expect(parseNum(null)).toBeNaN();
     expect(parseNum(undefined)).toBeNaN();
   });
+  it('rejects exponent, hex, Infinity and malformed separators', () => {
+    for (const raw of ['1e3', '1E3', '0x10', '0b1', 'Infinity', '-Infinity', '1,2,3', '1.2.3', '+-1', '.', '-']) {
+      expect(parseNum(raw)).toBeNaN();
+    }
+  });
+  it('accepts an optional sign and a single decimal separator', () => {
+    expect(parseNum('-2,5')).toBe(-2.5);
+    expect(parseNum('+3')).toBe(3);
+    expect(parseNum(',5')).toBe(0.5);
+    expect(parseNum('10.')).toBe(10);
+  });
 });
 
 describe('readInput', () => {
