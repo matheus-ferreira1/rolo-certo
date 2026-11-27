@@ -92,12 +92,12 @@
           <div class="col">
             <div id="hint-card" class="hint-card">Preencha os dados e toque em <strong>Calcular</strong> para ver se o preço está bom.</div>
 
-            <section id="result" class="result" tabindex="-1" aria-labelledby="result-title" aria-live="polite" hidden>
+            <section id="result" class="result" tabindex="-1" aria-labelledby="result-title" hidden>
               <div class="result__notch" aria-hidden="true"></div>
               <div class="result__card">
-                <p id="stale-notice" class="stale" hidden>Você alterou os dados. Toque em Calcular para atualizar.</p>
+                <p id="stale-notice" class="stale" hidden></p>
 
-                <div class="result__head">
+                <div class="result__head" aria-live="polite" aria-atomic="true">
                   <div class="result__headtext">
                     <span id="product-line" class="result__muted"></span>
                     <h2 id="result-title" class="result__price"></h2>
@@ -153,7 +153,7 @@
                     <input id="pricey" class="input" type="text" inputmode="decimal" autocomplete="off" />
                   </div>
                 </div>
-                <p id="range-error" class="alert" role="alert" hidden>Use valores maiores que zero, com “Caro acima de” maior que “Barato até”.</p>
+                <p id="range-error" class="alert" role="alert" hidden></p>
                 <button type="button" id="range-reset" class="link-btn">Restaurar padrão</button>
               </div>
             </section>

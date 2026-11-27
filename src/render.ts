@@ -109,6 +109,21 @@ function setAttr(el: HTMLElement, name: string, value: string): void {
   if (el.getAttribute(name) !== value) el.setAttribute(name, value);
 }
 
+export const STALE_TEXT = 'Você alterou os dados. Toque em Calcular para atualizar.';
+export const RANGE_ERROR_TEXT =
+  'Use valores maiores que zero, com “Caro acima de” maior que “Barato até”.';
+
+/** Show a message element with text, or hide it and clear its text (so AT never reads stale copy). */
+function setMessage(el: HTMLElement, text: string | null): void {
+  if (text) {
+    setText(el, text);
+    setHidden(el, false);
+  } else {
+    setHidden(el, true);
+    setText(el, '');
+  }
+}
+
 const VERDICT_CLASSES = ['verdict--cheap', 'verdict--fair', 'verdict--pricey'] as const;
 
 export function render(s: AppState, dom: Dom): void {
@@ -132,13 +147,7 @@ function renderForm(s: AppState, dom: Dom): void {
   for (const key of Object.keys(dom.fieldBoxes) as FieldKey[]) {
     dom.fieldBoxes[key].classList.toggle('is-error', invalid.includes(key));
   }
-  if (invalid.length > 0) {
-    setText(dom.formError, errorText(invalid));
-    setHidden(dom.formError, false);
-  } else {
-    setHidden(dom.formError, true);
-    setText(dom.formError, '');
-  }
+  setMessage(dom.formError, invalid.length > 0 ? errorText(invalid) : null);
 }
 
 function renderResult(s: AppState, dom: Dom): void {
@@ -149,7 +158,7 @@ function renderResult(s: AppState, dom: Dom): void {
 
   const stale = isStale(s);
   dom.result.classList.toggle('is-stale', stale);
-  setHidden(dom.staleNotice, !stale);
+  setMessage(dom.staleNotice, stale ? STALE_TEXT : null);
 
   const q = computeQuote(calc);
   const r = s.activeRange;
@@ -185,5 +194,5 @@ function renderRange(s: AppState, dom: Dom): void {
   for (const key of ['cheap', 'pricey'] as const) {
     dom.rangeInputs[key].classList.toggle('is-error', s.rangeInvalid.includes(key));
   }
-  setHidden(dom.rangeError, s.rangeInvalid.length === 0);
+  setMessage(dom.rangeError, s.rangeInvalid.length > 0 ? RANGE_ERROR_TEXT : null);
 }

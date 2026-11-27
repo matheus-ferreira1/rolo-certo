@@ -34,6 +34,15 @@ describe('app smoke test', () => {
     expect($('#range-panel').hidden).toBe(true);
   });
 
+  it('keeps live regions scoped: result is focusable, only the head is polite', () => {
+    expect($('#result').getAttribute('tabindex')).toBe('-1');
+    expect($('#result').hasAttribute('aria-live')).toBe(false);
+    expect($('.result__head').getAttribute('aria-live')).toBe('polite');
+    expect(text('#form-error')).toBe('');
+    expect(text('#range-error')).toBe('');
+    expect(text('#stale-notice')).toBe('');
+  });
+
   it('shows the validation alert for an empty price', () => {
     $<HTMLFormElement>('#pack-form').requestSubmit();
     expect($('#form-error').hidden).toBe(false);
@@ -68,10 +77,12 @@ describe('app smoke test', () => {
     type('#brand', 'Personal');
     expect($('#result').classList.contains('is-stale')).toBe(true);
     expect($('#stale-notice').hidden).toBe(false);
+    expect(text('#stale-notice')).toBe('Você alterou os dados. Toque em Calcular para atualizar.');
     expect(text('#product-line')).toBe('folha tripla · 32 rolos × 20 m');
     $<HTMLFormElement>('#pack-form').requestSubmit();
     expect($('#result').classList.contains('is-stale')).toBe(false);
     expect($('#stale-notice').hidden).toBe(true);
+    expect(text('#stale-notice')).toBe('');
     expect(text('#product-line')).toBe('Personal · folha tripla · 32 rolos × 20 m');
   });
 
@@ -88,6 +99,7 @@ describe('app smoke test', () => {
 
     type('#pricey', '1');
     expect($('#range-error').hidden).toBe(false);
+    expect(text('#range-error')).toContain('Use valores maiores que zero');
     expect($('#pricey').classList.contains('is-error')).toBe(true);
     expect(text('#verdict')).toBe('Preço justo');
     expect(JSON.parse(localStorage.getItem('rolo-certo:range')!)).toEqual({ cheap: 2, pricey: 3.6 });
@@ -96,6 +108,7 @@ describe('app smoke test', () => {
     expect($<HTMLInputElement>('#cheap').value).toBe('2,60');
     expect($<HTMLInputElement>('#pricey').value).toBe('3,60');
     expect($('#range-error').hidden).toBe(true);
+    expect(text('#range-error')).toBe('');
     expect(text('#verdict')).toBe('Barato');
     expect(localStorage.getItem('rolo-certo:range')).toBeNull();
   });
