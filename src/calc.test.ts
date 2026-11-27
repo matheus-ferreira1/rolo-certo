@@ -35,6 +35,11 @@ describe('parseNum', () => {
     expect(parseNum('45,90')).toBe(45.9);
     expect(parseNum('1.234,5')).toBe(1234.5);
     expect(parseNum('10.5')).toBe(10.5);
+    expect(parseNum('1.5')).toBe(1.5);
+    expect(parseNum('1.234')).toBe(1234);
+    expect(parseNum('12.500')).toBe(12500);
+    expect(parseNum('1.234.567')).toBe(1234567);
+    expect(parseNum('0.250')).toBe(0.25);
     expect(parseNum(' 2 0 ')).toBe(20);
   });
   it('returns NaN for blank or invalid', () => {
@@ -72,6 +77,10 @@ describe('readInput', () => {
     expect(r.input.rolls).toBe(18);
     expect(r.invalid).toEqual([]);
     expect(readInput({ ...fields, rollsChoice: 'custom', rollsCustom: '' }).invalid).toEqual(['rolls']);
+  });
+  it('requires a whole number of rolls', () => {
+    expect(readInput({ ...fields, rollsChoice: 'custom', rollsCustom: '2,5' }).invalid).toEqual(['rolls']);
+    expect(readInput({ ...fields, rollsChoice: 'custom', rollsCustom: '12' }).invalid).toEqual([]);
   });
   it('ignores stale custom value when a preset is chosen', () => {
     expect(readInput({ ...fields, rollsChoice: 8, rollsCustom: '99' }).input.rolls).toBe(8);
@@ -123,6 +132,11 @@ describe('buildHint', () => {
     expect(n(buildHint('cheap', 45.9, 1920, r))).toBe(
       'Bom negócio: R$ 4,02 abaixo do limite de barato para este pacote. Pode estocar.',
     );
+  });
+  it('cheap at the exact limit', () => {
+    const msg = 'No limite de barato para este pacote. Pode estocar.';
+    expect(buildHint('cheap', 49.92, 1920, r)).toBe(msg);
+    expect(buildHint('cheap', 49.918, 1920, r)).toBe(msg);
   });
   it('fair', () => {
     expect(n(buildHint('fair', 60, 1920, r))).toBe(

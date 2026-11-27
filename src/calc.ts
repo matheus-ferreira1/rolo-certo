@@ -43,12 +43,16 @@ export const FIELD_LABELS: Record<FieldKey, string> = {
 // Plain decimal only: optional sign, digits, at most one decimal point (no exponent/hex/Infinity).
 const NUMERIC_RE = /^[+-]?(\d+(\.\d*)?|\.\d+)$/;
 
+const DOT_THOUSANDS_RE = /^[+-]?[1-9]\d{0,2}(\.\d{3})+$/;
+
 export function parseNum(raw: unknown): number {
   if (typeof raw === 'number') return Number.isFinite(raw) ? raw : NaN;
   if (typeof raw !== 'string') return NaN;
   let s = raw.replace(/\s+/g, '');
   if (s === '') return NaN;
   if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  // Dot-grouped thousands without a comma ("1.234", "12.500"); a leading "0" group is a decimal ("0.250").
+  else if (DOT_THOUSANDS_RE.test(s)) s = s.replace(/\./g, '');
   if (!NUMERIC_RE.test(s)) return NaN;
   const n = Number(s);
   return Number.isFinite(n) ? n : NaN;
@@ -67,7 +71,7 @@ export function readInput(f: FormFields): { input: ParsedInput; invalid: FieldKe
   };
   const invalid: FieldKey[] = [];
   if (!isPositive(input.price)) invalid.push('price');
-  if (!isPositive(input.rolls)) invalid.push('rolls');
+  if (!isPositive(input.rolls) || !Number.isInteger(input.rolls)) invalid.push('rolls');
   if (!isPositive(input.width)) invalid.push('width');
   if (!isPositive(input.length)) invalid.push('length');
   return { input, invalid };
@@ -122,6 +126,7 @@ export function buildHint(key: VerdictKey, price: number, layer: number, r: Rang
   const priceyPack = (r.pricey / 100) * layer;
   switch (key) {
     case 'cheap':
+      if (cheapPack - price < 0.005) return 'No limite de barato para este pacote. Pode estocar.';
       return `Bom negócio: ${brl.format(cheapPack - price)} abaixo do limite de barato para este pacote. Pode estocar.`;
     case 'fair':
       return `Preço dentro do normal. Para ser barato, este pacote deveria custar até ${brl.format(cheapPack)}.`;

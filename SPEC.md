@@ -86,10 +86,10 @@ The submit button "Calcular" (teal `#0E5E57`, height 56, calculator icon) submit
 ## 5. Behavior
 
 ### 5.1 Number parsing (`parseNum`)
-Trim the input and remove all whitespace. If it contains a comma, strip every dot (thousands separator) and turn the comma into the decimal point. Otherwise read it as-is (`"10.5"` → 10.5). Blank or non-finite input gives `NaN`.
+Trim the input and remove all whitespace. If it contains a comma, strip every dot (thousands separator) and turn the comma into the decimal point. Otherwise, if it matches `/^[+-]?[1-9]\d{0,2}(\.\d{3})+$/` (e.g. `"1.234"`, `"12.500"`), the dots are thousands separators (→ 1234, 12500); a leading `0` group is not (`"0.250"` → 0.25). Otherwise read it as-is (`"10.5"` → 10.5). Blank or non-finite input gives `NaN`.
 
 ### 5.2 Validation (on Calcular)
-Required and must be `> 0`: price, rolls (the preset, or the parsed custom value when "Outro" is selected), width, length. Brand is optional and trimmed.
+Required and must be `> 0`: price, rolls (the preset, or the parsed custom value when "Outro" is selected; must be a positive integer), width, length. Brand is optional and trimmed.
 
 If anything is invalid:
 - Do not calculate.
@@ -129,7 +129,7 @@ Bar scale: `scaleMax = pricey × 1.5`. Zone widths are `cheap/scaleMax` and `(pr
 
 ### 5.5 Hint text
 With `cheapPack = cheap/100 × layer` and `priceyPack = pricey/100 × layer`:
-- Barato: "Bom negócio: {brl(cheapPack − price)} abaixo do limite de barato para este pacote. Pode estocar."
+- Barato: "Bom negócio: {brl(cheapPack − price)} abaixo do limite de barato para este pacote. Pode estocar." If `cheapPack − price < 0.005` (it would print R$ 0,00), use "No limite de barato para este pacote. Pode estocar." instead.
 - Justo: "Preço dentro do normal. Para ser barato, este pacote deveria custar até {brl(cheapPack)}."
 - Caro: "Acima do normal. Um preço justo para este pacote seria até {brl(priceyPack)}; barato, até {brl(cheapPack)}."
 
@@ -183,7 +183,7 @@ When stale: the result section gets opacity 0.6 and shows "Você alterou os dado
 - Text contrast ≥ 4.5:1.
 
 ## 8. Tests (Vitest)
-- `parseNum`: `"45,90"`→45.9, `"1.234,5"`→1234.5, `"10.5"`→10.5, `" 2 0 "`→20, `""`/`"abc"`/`null`→NaN.
+- `parseNum`: `"45,90"`→45.9, `"1.234,5"`→1234.5, `"10.5"`→10.5, `"1.234"`→1234, `"0.250"`→0.25, `" 2 0 "`→20, `""`/`"abc"`/`null`→NaN.
 - `readInput`: lists exactly the invalid fields in order. Custom rolls are used when "Outro" is selected.
 - `computeQuote` reference case: R$ 45,90, ply 3, 32 rolls, 20 m, 10 cm.
   - linear 640, layer 1920, area 192 m²
