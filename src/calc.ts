@@ -43,12 +43,16 @@ export const FIELD_LABELS: Record<FieldKey, string> = {
 // Plain decimal only: optional sign, digits, at most one decimal point (no exponent/hex/Infinity).
 const NUMERIC_RE = /^[+-]?(\d+(\.\d*)?|\.\d+)$/;
 
+const DOT_THOUSANDS_RE = /^[+-]?[1-9]\d{0,2}(\.\d{3})+$/;
+
 export function parseNum(raw: unknown): number {
   if (typeof raw === 'number') return Number.isFinite(raw) ? raw : NaN;
   if (typeof raw !== 'string') return NaN;
   let s = raw.replace(/\s+/g, '');
   if (s === '') return NaN;
   if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  // Dot-grouped thousands without a comma ("1.234", "12.500"); a leading "0" group is a decimal ("0.250").
+  else if (DOT_THOUSANDS_RE.test(s)) s = s.replace(/\./g, '');
   if (!NUMERIC_RE.test(s)) return NaN;
   const n = Number(s);
   return Number.isFinite(n) ? n : NaN;

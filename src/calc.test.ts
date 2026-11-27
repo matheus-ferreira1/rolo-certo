@@ -35,6 +35,11 @@ describe('parseNum', () => {
     expect(parseNum('45,90')).toBe(45.9);
     expect(parseNum('1.234,5')).toBe(1234.5);
     expect(parseNum('10.5')).toBe(10.5);
+    expect(parseNum('1.5')).toBe(1.5);
+    expect(parseNum('1.234')).toBe(1234);
+    expect(parseNum('12.500')).toBe(12500);
+    expect(parseNum('1.234.567')).toBe(1234567);
+    expect(parseNum('0.250')).toBe(0.25);
     expect(parseNum(' 2 0 ')).toBe(20);
   });
   it('returns NaN for blank or invalid', () => {
