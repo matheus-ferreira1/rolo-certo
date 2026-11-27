@@ -52,7 +52,6 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
-  overflow-x: hidden;
 }
 
 button,
@@ -437,6 +436,12 @@ input {
 .result__muted {
   font-size: 13px;
   color: var(--card-muted);
+}
+
+#product-line,
+.result__price,
+.scale__labels span {
+  overflow-wrap: anywhere;
 }
 
 .result__price {
